@@ -8,7 +8,7 @@ public interface CategoryService {
     public List<Category> getAllCategories();
     public void addCategory(Category category);
 
-    String deleteCategory(int categoryID);
+    String deleteCategory(Long categoryID);
 
-    Category updateCategory(Category category, int categoryID);
+    Category updateCategory(Category category, Long categoryID);
 }

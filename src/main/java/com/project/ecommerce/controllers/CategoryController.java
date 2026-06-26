@@ -29,12 +29,12 @@ public class CategoryController {
         return new ResponseEntity<>("category added successfully" ,  HttpStatus.CREATED);
     }
     @DeleteMapping("/api/admin/categories/{categoryID}")
-    public String deleteCategory(@PathVariable("categoryID") int categoryID){
+    public String deleteCategory(@PathVariable("categoryID") Long categoryID){
         String status = categoryService.deleteCategory(categoryID);
         return status;
     }
     @PutMapping("/api/admin/categories/{categoryID}")
-    public ResponseEntity<String> updateCategory(@PathVariable("categoryID") int categoryID, @RequestBody Category category){
+    public ResponseEntity<String> updateCategory(@PathVariable("categoryID") Long categoryID, @RequestBody Category category){
         try{
             Category savedCategory=  categoryService.updateCategory(category , categoryID);
             return new ResponseEntity<>("category updated successfully" ,  HttpStatus.OK);

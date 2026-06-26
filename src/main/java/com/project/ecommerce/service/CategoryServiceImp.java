@@ -1,6 +1,7 @@
 package com.project.ecommerce.service;
 
 import com.project.ecommerce.model.Category;
+import com.project.ecommerce.repositories.CategoryRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -8,29 +9,40 @@ import java.util.List;
 
 @Service
 public class CategoryServiceImp implements CategoryService {
-    private List<Category> categories = new ArrayList<>();
-    private Long ID = 1L;
+    private CategoryRepository categoryRepository;
+    public CategoryServiceImp(CategoryRepository categoryRepository) {
+        this.categoryRepository = categoryRepository;
+    }
+
+
+
     @Override
     public List<Category> getAllCategories() {
-        return categories;
+        return categoryRepository.findAll();
     }
 
     @Override
     public void addCategory(Category category) {
-        category.setCategoryId(ID++);
 
 
-        categories.add(category);
+
+       categoryRepository.save(category);
 
     }
 
     @Override
-    public String deleteCategory(int categoryID) {
-        return "";
+    public String deleteCategory(Long categoryID) {
+        categoryRepository.deleteById(categoryID);
+        return "Category deleted successfully";
     }
 
     @Override
-    public Category updateCategory(Category category, int categoryID) {
-        return null;
+    public Category updateCategory(Category category, Long categoryID) {
+        Category existingCategory = categoryRepository.findById(categoryID)
+                .orElseThrow(() -> new RuntimeException("Category not found"));
+        existingCategory.setCategoryId(category.getCategoryId());
+        existingCategory.setCategoryName(category.getCategoryName());
+        categoryRepository.save(existingCategory);
+        return  existingCategory;
     }
 }
