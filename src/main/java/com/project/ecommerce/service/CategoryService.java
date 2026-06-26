@@ -9,4 +9,6 @@ public interface CategoryService {
     public void addCategory(Category category);
 
     String deleteCategory(int categoryID);
+
+    Category updateCategory(Category category, int categoryID);
 }

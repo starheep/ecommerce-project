@@ -28,4 +28,9 @@ public class CategoryServiceImp implements CategoryService {
     public String deleteCategory(int categoryID) {
         return "";
     }
+
+    @Override
+    public Category updateCategory(Category category, int categoryID) {
+        return null;
+    }
 }
