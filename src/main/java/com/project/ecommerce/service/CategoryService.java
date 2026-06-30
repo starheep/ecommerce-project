@@ -10,5 +10,5 @@ public interface CategoryService {
 
     String deleteCategory(Long categoryID);
 
-    Category updateCategory(Category category, Long categoryID);
+    String updateCategory(Category category, Long categoryID);
 }

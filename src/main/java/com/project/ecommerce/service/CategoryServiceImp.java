@@ -1,5 +1,7 @@
 package com.project.ecommerce.service;
 
+import com.project.ecommerce.exceptions.ApiException;
+import com.project.ecommerce.exceptions.ResourceNotFoundException;
 import com.project.ecommerce.model.Category;
 import com.project.ecommerce.repositories.CategoryRepository;
 import org.springframework.stereotype.Service;
@@ -18,31 +20,44 @@ public class CategoryServiceImp implements CategoryService {
 
     @Override
     public List<Category> getAllCategories() {
-        return categoryRepository.findAll();
+
+        List<Category> categories = categoryRepository.findAll();
+        if(categories.size()==0){
+            throw new ApiException("Catwgory list is empty");
+        }
+        return categories;
     }
 
     @Override
     public void addCategory(Category category) {
-
-
-
+        Category savedCategory = categoryRepository.findByCategoryName(category.getCategoryName());
+        if (savedCategory != null) {
+            throw  new ApiException("Category already exists");
+        }
        categoryRepository.save(category);
-
     }
 
     @Override
     public String deleteCategory(Long categoryID) {
-        categoryRepository.deleteById(categoryID);
-        return "Category deleted successfully";
+//        if(!categoryRepository.existsById(categoryID)){
+//            throw new ResourceNotFoundException("category" , "categoryID", categoryID.toString());
+//        }
+//        categoryRepository.deleteById(categoryID);
+//        return "Category deleted successfully";
+        Category category = categoryRepository.findById(categoryID).orElseThrow( () ->
+                new ResourceNotFoundException("category" , "categoryID" , categoryID.toString())
+        );
+        categoryRepository.delete(category);
+        return "category has been deleted";
     }
 
     @Override
-    public Category updateCategory(Category category, Long categoryID) {
+    public String updateCategory(Category category, Long categoryID) {
         Category existingCategory = categoryRepository.findById(categoryID)
-                .orElseThrow(() -> new RuntimeException("Category not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Category" ,  "categoryId" ,  categoryID.toString()));
         existingCategory.setCategoryId(category.getCategoryId());
         existingCategory.setCategoryName(category.getCategoryName());
         categoryRepository.save(existingCategory);
-        return  existingCategory;
+        return  "Updates successfully";
     }
 }

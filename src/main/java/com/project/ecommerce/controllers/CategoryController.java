@@ -2,6 +2,7 @@ package com.project.ecommerce.controllers;
 
 import com.project.ecommerce.model.Category;
 import com.project.ecommerce.service.CategoryService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -24,7 +25,7 @@ public class CategoryController {
         return new ResponseEntity<>(categoryService.getAllCategories() ,  HttpStatus.OK);
     }
     @PostMapping("/api/admin/categories")
-    public ResponseEntity<String> addCategory(@RequestBody Category category){
+    public ResponseEntity<String> addCategory(@Valid @RequestBody Category category){
        categoryService.addCategory(category);
         return new ResponseEntity<>("category added successfully" ,  HttpStatus.CREATED);
     }
@@ -34,14 +35,9 @@ public class CategoryController {
         return status;
     }
     @PutMapping("/api/admin/categories/{categoryID}")
-    public ResponseEntity<String> updateCategory(@PathVariable("categoryID") Long categoryID, @RequestBody Category category){
-        try{
-            Category savedCategory=  categoryService.updateCategory(category , categoryID);
-            return new ResponseEntity<>("category updated successfully" ,  HttpStatus.OK);
-
-        }catch(ResponseStatusException e){
-            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
-        }
+    public String updateCategory(@PathVariable("categoryID") Long categoryID, @Valid @RequestBody Category category){
+            String status =  categoryService.updateCategory(category , categoryID);
+            return  status;
     }
 
 }
