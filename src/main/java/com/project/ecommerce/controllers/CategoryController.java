@@ -1,6 +1,8 @@
 package com.project.ecommerce.controllers;
 
 import com.project.ecommerce.model.Category;
+import com.project.ecommerce.payload.CategoryDTO;
+import com.project.ecommerce.payload.CategoryResponse;
 import com.project.ecommerce.service.CategoryService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -20,24 +22,25 @@ public class CategoryController {
 
 
     @GetMapping("/api/public/categories")
-    public ResponseEntity<List<Category>> getAllCategory(){
+    public ResponseEntity<CategoryResponse> getAllCategory(){
 
         return new ResponseEntity<>(categoryService.getAllCategories() ,  HttpStatus.OK);
     }
     @PostMapping("/api/admin/categories")
-    public ResponseEntity<String> addCategory(@Valid @RequestBody Category category){
-       categoryService.addCategory(category);
-        return new ResponseEntity<>("category added successfully" ,  HttpStatus.CREATED);
+    public ResponseEntity<CategoryDTO> addCategory(@Valid @RequestBody CategoryDTO categoryd){
+       CategoryDTO categoryDTO = categoryService.addCategory(categoryd);
+        return new ResponseEntity<>(categoryDTO ,  HttpStatus.CREATED);
     }
     @DeleteMapping("/api/admin/categories/{categoryID}")
-    public String deleteCategory(@PathVariable("categoryID") Long categoryID){
-        String status = categoryService.deleteCategory(categoryID);
-        return status;
+    public CategoryDTO deleteCategory(@PathVariable("categoryID") Long categoryID){
+        return categoryService.deleteCategory(categoryID);
+
     }
     @PutMapping("/api/admin/categories/{categoryID}")
-    public String updateCategory(@PathVariable("categoryID") Long categoryID, @Valid @RequestBody Category category){
-            String status =  categoryService.updateCategory(category , categoryID);
-            return  status;
+    public CategoryDTO updateCategory(@PathVariable("categoryID") Long categoryID, @Valid @RequestBody CategoryDTO categoryDTO){
+
+            CategoryDTO savedCategoryDTO =  categoryService.updateCategory(categoryDTO , categoryID);
+            return  savedCategoryDTO;
     }
 
 }

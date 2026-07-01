@@ -3,7 +3,10 @@ package com.project.ecommerce.service;
 import com.project.ecommerce.exceptions.ApiException;
 import com.project.ecommerce.exceptions.ResourceNotFoundException;
 import com.project.ecommerce.model.Category;
+import com.project.ecommerce.payload.CategoryDTO;
+import com.project.ecommerce.payload.CategoryResponse;
 import com.project.ecommerce.repositories.CategoryRepository;
+import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -12,33 +15,42 @@ import java.util.List;
 @Service
 public class CategoryServiceImp implements CategoryService {
     private CategoryRepository categoryRepository;
-    public CategoryServiceImp(CategoryRepository categoryRepository) {
+    private ModelMapper modelmapper;
+    public CategoryServiceImp(CategoryRepository categoryRepository , ModelMapper modelmapper) {
         this.categoryRepository = categoryRepository;
+        this.modelmapper = modelmapper;
     }
 
 
 
     @Override
-    public List<Category> getAllCategories() {
+    public CategoryResponse getAllCategories() {
 
         List<Category> categories = categoryRepository.findAll();
         if(categories.size()==0){
-            throw new ApiException("Catwgory list is empty");
+            throw new ApiException("Category list is empty");
         }
-        return categories;
+        List<CategoryDTO> categoryDTOS = categories.stream()
+                .map(category -> modelmapper.map(category , CategoryDTO.class)).toList();
+        CategoryResponse categoryResponse = new CategoryResponse();
+        categoryResponse.setCategories(categoryDTOS);
+        return categoryResponse;
     }
 
     @Override
-    public void addCategory(Category category) {
+    public CategoryDTO addCategory(CategoryDTO categoryDTO) {
+        Category category = modelmapper.map(categoryDTO, Category.class);
         Category savedCategory = categoryRepository.findByCategoryName(category.getCategoryName());
         if (savedCategory != null) {
             throw  new ApiException("Category already exists");
         }
-       categoryRepository.save(category);
+       Category updatedCategory = categoryRepository.save(category);
+        CategoryDTO updatedCategoryDTO = modelmapper.map(updatedCategory, CategoryDTO.class);
+        return updatedCategoryDTO;
     }
 
     @Override
-    public String deleteCategory(Long categoryID) {
+    public CategoryDTO deleteCategory(Long categoryID) {
 //        if(!categoryRepository.existsById(categoryID)){
 //            throw new ResourceNotFoundException("category" , "categoryID", categoryID.toString());
 //        }
@@ -47,17 +59,21 @@ public class CategoryServiceImp implements CategoryService {
         Category category = categoryRepository.findById(categoryID).orElseThrow( () ->
                 new ResourceNotFoundException("category" , "categoryID" , categoryID.toString())
         );
-        categoryRepository.delete(category);
-        return "category has been deleted";
+       categoryRepository.delete(category);
+       return modelmapper.map(category , CategoryDTO.class);
+
     }
 
     @Override
-    public String updateCategory(Category category, Long categoryID) {
+    public CategoryDTO updateCategory(CategoryDTO categoryDTO, Long categoryID) {
         Category existingCategory = categoryRepository.findById(categoryID)
                 .orElseThrow(() -> new ResourceNotFoundException("Category" ,  "categoryId" ,  categoryID.toString()));
-        existingCategory.setCategoryId(category.getCategoryId());
-        existingCategory.setCategoryName(category.getCategoryName());
-        categoryRepository.save(existingCategory);
-        return  "Updates successfully";
+        Category category = modelmapper.map(categoryDTO, Category.class);
+        category.setCategoryId(categoryID);
+
+        Category newCategory  = categoryRepository.save(category);
+        CategoryDTO updatedCategoryDTO = modelmapper.map(newCategory, CategoryDTO.class);
+        return updatedCategoryDTO;
+
     }
 }

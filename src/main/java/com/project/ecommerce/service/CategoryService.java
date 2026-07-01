@@ -1,14 +1,16 @@
 package com.project.ecommerce.service;
 
 import com.project.ecommerce.model.Category;
+import com.project.ecommerce.payload.CategoryDTO;
+import com.project.ecommerce.payload.CategoryResponse;
 
 import java.util.List;
 
 public interface CategoryService {
-    public List<Category> getAllCategories();
-    public void addCategory(Category category);
+    public CategoryResponse getAllCategories();
+    public CategoryDTO addCategory(CategoryDTO categoryDto);
 
-    String deleteCategory(Long categoryID);
+    CategoryDTO deleteCategory(Long categoryID);
 
-    String updateCategory(Category category, Long categoryID);
+    CategoryDTO updateCategory(CategoryDTO categoryDTO, Long categoryID);
 }
