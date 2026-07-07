@@ -21,14 +21,6 @@ import java.io.IOException;
 public class ProductController {
     private final ProductService productService;
 
-//
-//    public ProductController(ProductService productService, ModelMapper modelMapper) {
-//        this.productService = productService;
-//        this.modelMapper = modelMapper;
-//    }
-
-
-
     @PostMapping("/admin/categories/{categoryId}/product")
     public ResponseEntity<ProductDTO> addProduct(@Valid @RequestBody ProductDTO productDTO ,
     @PathVariable("categoryId") Long categoryID) {

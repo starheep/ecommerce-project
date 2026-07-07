@@ -10,9 +10,9 @@ import lombok.RequiredArgsConstructor;
 @AllArgsConstructor
 public class ProductDTO {
 
-    private Long ProductId;
-    private String ProductName;
-    private String ProductDescription;
+    private Long productId;
+    private String productName;
+    private String productDescription;
     private Integer quantity;
     private Double price;
     private Double discount;

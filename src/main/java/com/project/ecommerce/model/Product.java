@@ -13,11 +13,11 @@ import lombok.NoArgsConstructor;
 public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private Long ProductId;
+    private Long productId;
     @NotBlank
-    private String ProductName;
+    private String productName;
     @NotBlank
-    private String ProductDescription;
+    private String productDescription;
     private Integer quantity;
     private double price;
     private double discount;
