@@ -7,9 +7,11 @@ import com.project.ecommerce.payload.CategoryDTO;
 import com.project.ecommerce.payload.CategoryResponse;
 import com.project.ecommerce.repositories.CategoryRepository;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -24,9 +26,13 @@ public class CategoryServiceImp implements CategoryService {
 
 
     @Override
-    public CategoryResponse getAllCategories() {
+    public CategoryResponse getAllCategories(Integer pageNumber , Integer pageSize ,  String sortBy , String sortOrder) {
+        Sort sortByAndOrder = sortOrder.equalsIgnoreCase("asc")?
+                Sort.by(sortBy).ascending():Sort.by(sortBy).descending();
+        Pageable pageable = PageRequest.of(pageNumber ,  pageSize , sortByAndOrder);
+        Page<Category> categoryPage = categoryRepository.findAll(pageable);
 
-        List<Category> categories = categoryRepository.findAll();
+        List<Category> categories = categoryPage.getContent();
         if(categories.size()==0){
             throw new ApiException("Category list is empty");
         }
@@ -34,6 +40,11 @@ public class CategoryServiceImp implements CategoryService {
                 .map(category -> modelmapper.map(category , CategoryDTO.class)).toList();
         CategoryResponse categoryResponse = new CategoryResponse();
         categoryResponse.setCategories(categoryDTOS);
+        categoryResponse.setPageNumber(categoryPage.getNumber());
+        categoryResponse.setPageSize(categoryPage.getSize());
+        categoryResponse.setTotalPages(categoryPage.getTotalPages());
+        categoryResponse.setTotalElements(categoryPage.getTotalElements());
+        categoryResponse.setLastPage(categoryPage.isLast());
         return categoryResponse;
     }
 

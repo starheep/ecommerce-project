@@ -1,0 +1,30 @@
+package com.project.ecommerce.model;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class Product {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long ProductId;
+    @NotBlank
+    private String ProductName;
+    @NotBlank
+    private String ProductDescription;
+    private Integer quantity;
+    private double price;
+    private double discount;
+    private String image;
+    private double specialPrice;
+
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private Category category;
+}

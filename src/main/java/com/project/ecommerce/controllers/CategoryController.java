@@ -1,5 +1,6 @@
 package com.project.ecommerce.controllers;
 
+import com.project.ecommerce.configuration.APPCONSTANTS;
 import com.project.ecommerce.model.Category;
 import com.project.ecommerce.payload.CategoryDTO;
 import com.project.ecommerce.payload.CategoryResponse;
@@ -22,9 +23,14 @@ public class CategoryController {
 
 
     @GetMapping("/api/public/categories")
-    public ResponseEntity<CategoryResponse> getAllCategory(){
+    public ResponseEntity<CategoryResponse> getAllCategory(
+            @RequestParam(name="pageNumber" , defaultValue = APPCONSTANTS.PAGE_NUMBER , required = false) Integer pageNumber ,
+            @RequestParam(name = "pageSize" , defaultValue = APPCONSTANTS.PAGE_SIZE , required = false) Integer pageSize ,
+            @RequestParam(name="sortBy" , defaultValue = APPCONSTANTS.SORT_CATEGORY_BY , required = false)  String sortBy ,
+            @RequestParam(name="sortOrder" , defaultValue = APPCONSTANTS.DIR , required = false) String sortOrder
+    ){
 
-        return new ResponseEntity<>(categoryService.getAllCategories() ,  HttpStatus.OK);
+        return new ResponseEntity<>(categoryService.getAllCategories(pageNumber , pageSize , sortBy , sortOrder) ,  HttpStatus.OK);
     }
     @PostMapping("/api/admin/categories")
     public ResponseEntity<CategoryDTO> addCategory(@Valid @RequestBody CategoryDTO categoryd){
@@ -38,8 +44,7 @@ public class CategoryController {
     }
     @PutMapping("/api/admin/categories/{categoryID}")
     public CategoryDTO updateCategory(@PathVariable("categoryID") Long categoryID, @Valid @RequestBody CategoryDTO categoryDTO){
-
-            CategoryDTO savedCategoryDTO =  categoryService.updateCategory(categoryDTO , categoryID);
+         CategoryDTO savedCategoryDTO =  categoryService.updateCategory(categoryDTO , categoryID);
             return  savedCategoryDTO;
     }
 

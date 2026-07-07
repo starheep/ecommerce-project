@@ -8,6 +8,9 @@ import org.springframework.context.annotation.Configuration;
 public class appconfig {
     @Bean
     public ModelMapper modelmapper(){
-        return new ModelMapper();
+        ModelMapper modelmapper = new ModelMapper();
+        modelmapper.getConfiguration().setSkipNullEnabled(true);
+        return modelmapper;
+
     }
 }

@@ -7,7 +7,7 @@ import com.project.ecommerce.payload.CategoryResponse;
 import java.util.List;
 
 public interface CategoryService {
-    public CategoryResponse getAllCategories();
+    public CategoryResponse getAllCategories(Integer pageNumber , Integer pageSize , String sortBy , String sortOrder);
     public CategoryDTO addCategory(CategoryDTO categoryDto);
 
     CategoryDTO deleteCategory(Long categoryID);
