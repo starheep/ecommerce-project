@@ -16,12 +16,13 @@ public class Role {
     @Column(name = "role_id")
     private Integer roleId;
 
-    public Role(AppRole roleName) {
-        this.roleName = roleName;
-    }
+
 
     @Enumerated(EnumType.STRING)
     @Column(name = "role_name")
     private AppRole roleName;
+    public Role(AppRole roleName) {
+        this.roleName = roleName;
+    }
 
 }

@@ -1,7 +1,5 @@
 package com.project.ecommerce.controllers;
-
 import com.project.ecommerce.configuration.APPCONSTANTS;
-import com.project.ecommerce.model.Category;
 import com.project.ecommerce.payload.CategoryDTO;
 import com.project.ecommerce.payload.CategoryResponse;
 import com.project.ecommerce.service.CategoryService;
@@ -9,10 +7,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 
-import java.util.ArrayList;
-import java.util.List;
 
 @RestController
 public class CategoryController {
@@ -20,7 +15,6 @@ public class CategoryController {
     public CategoryController(CategoryService categoryService) {
         this.categoryService = categoryService;
     }
-
 
     @GetMapping("/api/public/categories")
     public ResponseEntity<CategoryResponse> getAllCategory(
@@ -44,8 +38,7 @@ public class CategoryController {
     }
     @PutMapping("/api/admin/categories/{categoryID}")
     public CategoryDTO updateCategory(@PathVariable("categoryID") Long categoryID, @Valid @RequestBody CategoryDTO categoryDTO){
-         CategoryDTO savedCategoryDTO =  categoryService.updateCategory(categoryDTO , categoryID);
-            return  savedCategoryDTO;
+        return categoryService.updateCategory(categoryDTO , categoryID);
     }
 
 }
