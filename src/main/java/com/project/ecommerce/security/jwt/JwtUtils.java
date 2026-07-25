@@ -26,7 +26,7 @@ public class JwtUtils {
 
     private static final Logger logger = LoggerFactory.getLogger(JwtUtils.class);
     @Value("${spring.app.JwtexpirationMS}")
-    private int JwtexpirationMS;
+    private long JwtexpirationMS;
     @Value("${spring.app.jwtSecret}")
     private String jwtSecret;
 
