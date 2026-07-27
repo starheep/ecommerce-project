@@ -55,6 +55,10 @@ public class User {
     @OneToMany(mappedBy = "user" , cascade = {CascadeType.MERGE , CascadeType.PERSIST} , orphanRemoval = true)
     private Set<Product> products = new HashSet<>();
 
+    @ToString.Exclude
+    @OneToOne(mappedBy = "user" , cascade = {CascadeType.MERGE , CascadeType.PERSIST} , orphanRemoval = true)
+    private Cart cart;
+
      @Getter @Setter
      @ManyToMany(cascade = {CascadeType.PERSIST , CascadeType.MERGE})
     @JoinTable(name="user_address" ,
