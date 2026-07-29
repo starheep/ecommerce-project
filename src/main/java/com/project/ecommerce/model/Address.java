@@ -19,7 +19,7 @@ import java.util.List;
 public class Address {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int addressId;
+    private Long addressId;
     @NotBlank
     @Size(min = 1, max = 100)
     private String street;
@@ -48,7 +48,8 @@ public class Address {
     @NotBlank
     @Size(min = 1, max = 100)
     private String pincode;
-     @ToString.Exclude
-    @ManyToMany(mappedBy = "addresses")
-    private List<User> user = new ArrayList<>();
+
+    @ManyToOne
+     @JoinColumn(name = "user_id")
+    private User user;
 }

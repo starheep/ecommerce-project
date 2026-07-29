@@ -9,7 +9,7 @@ import java.util.Set;
 @Data
 public class SignupRequest {
     @NotBlank
-    @Size(min = 1, max = 20)
+    @Size(min = 3, max = 20)
     private String username;
     private String password;
     private Set<String> roles;
