@@ -10,12 +10,15 @@ import com.project.ecommerce.payload.ProductDTO;
 import com.project.ecommerce.repositories.CartItemRepository;
 import com.project.ecommerce.repositories.CartRepository;
 import com.project.ecommerce.repositories.ProductRepository;
+import com.project.ecommerce.util.AuthUtil;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.stream.Stream;
+
+import static java.util.stream.Collectors.toList;
 
 @Service
 public class CartServiceImpl implements CartService {
@@ -36,7 +39,7 @@ public class CartServiceImpl implements CartService {
     public CartDTO addProductToCart(Long productId, Integer quantity) {
         Cart cart =  createCart();
         Product product = productRepository.findById(productId)
-                .orElseThrow(()->new ResourceNotFoundException("Product" , "productId", productId);
+                .orElseThrow(()->new ResourceNotFoundException("Product" , "productId", productId));
 
         CartItem cartItem = cartItemRepository.findCartItemByProductIdAndCartId(
 
@@ -74,6 +77,28 @@ public class CartServiceImpl implements CartService {
         return cartDTO;
 
     }
+
+    @Override
+    public List<CartDTO> getAllCarts() {
+        List<Cart> carts = cartRepository.findAll();
+
+        return carts.stream().map(cart -> {
+            CartDTO cartDTO = modelMapper.map(cart, CartDTO.class);
+
+            List<ProductDTO> products = cart.getItems().stream()
+                    .map(item -> {
+                        ProductDTO dto = modelMapper.map(item.getProduct(), ProductDTO.class);
+                        dto.setQuantity(item.getQuantity());
+                        return dto;
+                    })
+                    .toList();
+
+            cartDTO.setProducts(products);
+
+            return cartDTO;
+        }).toList();
+    }
+
     private Cart createCart(){
         Cart cart = cartRepository.findCartByEmail(authUtil.loggedInEmail());
         if(cart != null){

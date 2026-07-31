@@ -27,8 +27,8 @@ public class Payment {
     private String pgPaymentStatus;
     private String pgResponseMessage;
     private String pgName;
-    public Payment(Long paymentId , String pgPaymentId , String pgPaymentStatus , String pgResponseMessage , String pgName ) {
-        this.paymentId = paymentId;
+    public Payment(String paymentType, String pgPaymentId , String pgPaymentStatus , String pgResponseMessage , String pgName ) {
+        this.paymentType = paymentType;
         this.pgPaymentId = pgPaymentId;
         this.pgPaymentStatus = pgPaymentStatus;
         this.pgResponseMessage = pgResponseMessage;

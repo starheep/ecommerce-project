@@ -3,6 +3,7 @@ package com.project.ecommerce.controllers;
 import com.project.ecommerce.payload.AddressDTO;
 import com.project.ecommerce.service.AddressService;
 import com.project.ecommerce.model.User;
+import com.project.ecommerce.util.AuthUtil;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -15,7 +16,7 @@ import java.util.List;
 @RequestMapping("/api")
 public class AddressController {
      @Autowired
-    AuthUtil authUtil;
+     AuthUtil authUtil;
      @Autowired
      AddressService addressService;
 
