@@ -11,8 +11,11 @@ public class SignupRequest {
     @NotBlank
     @Size(min = 3, max = 20)
     private String username;
+    @NotBlank
+    @Size(min = 3, max = 20)
     private String password;
     private Set<String> roles;
     @Email
+    @NotBlank
     private String email;
 }

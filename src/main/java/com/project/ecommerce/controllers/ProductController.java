@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -20,7 +21,7 @@ import java.io.IOException;
 @RequiredArgsConstructor
 public class ProductController {
     private final ProductService productService;
-
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/admin/categories/{categoryId}/product")
     public ResponseEntity<ProductDTO> addProduct(@Valid @RequestBody ProductDTO productDTO ,
     @PathVariable("categoryId") Long categoryID) {
@@ -59,18 +60,21 @@ public class ProductController {
         ProductResponse productResponse = productService.getProductsByKeyword(keyword , pageNumber , pageSize, sortBy, dir);
                 return new ResponseEntity<>(productResponse, HttpStatus.OK);
     }
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/admin/products/{productID}")
     public ResponseEntity<ProductDTO> updateProduct(@PathVariable Long productID, @Valid @RequestBody ProductDTO product){
         ProductDTO productDTO = productService.updateProduct(productID , product);
         return  new ResponseEntity<>(productDTO, HttpStatus.OK);
 
     }
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/admin/product/{productID}")
     public ResponseEntity<ProductDTO> deleteProduct(@PathVariable Long productID){
         ProductDTO productDTO = productService.deleteProduct(productID);
         return  new ResponseEntity<>(productDTO, HttpStatus.OK);
     }
-    @PutMapping("/products/{productID}/image")
+    @PreAuthorize("hasRole('ADMIN')")
+    @PutMapping("/admin/products/{productID}/image")
     public ResponseEntity<ProductDTO>  updateProductImage(@PathVariable Long productID,
                                                           @RequestParam("image") MultipartFile image) throws IOException {
         ProductDTO productDTO = productService.updateProductImage(productID , image);
