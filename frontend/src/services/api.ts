@@ -15,7 +15,7 @@ const api = axios.create({
 let csrfToken: string | null = null;
 
 export const initializeCsrf = async (): Promise<string> => {
-    const response = await api.get<{ token: string }>("/auth/csrf");
+    const response = await api.get<{ token: string }>("/csrf");
 
     csrfToken = response.data.token;
 
@@ -35,3 +35,4 @@ api.interceptors.request.use(async (config) => {
 });
 
 export default api;
+
