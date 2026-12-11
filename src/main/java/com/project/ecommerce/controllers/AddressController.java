@@ -40,7 +40,7 @@ public class AddressController {
         AddressDTO address = addressService.getAddressById(user , addressId);
         return new ResponseEntity<>(address, HttpStatus.OK);
     }
-    @PutMapping("/address/{addressId}")
+    @PutMapping("/addresses/{addressId}")
     public ResponseEntity<AddressDTO>  updateAddress(@Valid @RequestBody AddressDTO addressDTO, @PathVariable Long addressId){
         User user = authUtil.loggedInUser();
          AddressDTO address = addressService.updateAddress(addressDTO , addressId , user);

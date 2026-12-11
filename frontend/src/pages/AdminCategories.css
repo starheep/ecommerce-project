@@ -1,0 +1,252 @@
+
+.admin-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.categories-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.categories-heading h1 {
+    margin: 6px 0;
+    font-size: 28px;
+    color: #171717;
+}
+
+.categories-heading p:not(.admin-eyebrow) {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+}
+
+.categories-refresh-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    color: #333;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.categories-refresh-button:hover {
+    background: #f8f8f8;
+}
+
+.categories-refresh-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.categories-summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: fit-content;
+    min-width: 220px;
+    padding: 20px 24px;
+    background: #fff;
+    border: 1px solid #ededed;
+    border-radius: 12px;
+}
+
+.categories-summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: #f3f0ff;
+    color: #7656c9;
+    border-radius: 10px;
+}
+
+.categories-summary span {
+    display: block;
+    color: #777;
+    font-size: 13px;
+}
+
+.categories-summary strong {
+    display: block;
+    margin-top: 4px;
+    color: #171717;
+    font-size: 25px;
+}
+
+.categories-form-card,
+.categories-list-card {
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #ededed;
+    border-radius: 12px;
+}
+
+.categories-card-heading {
+    margin-bottom: 22px;
+}
+
+.categories-card-heading h2 {
+    margin: 0 0 6px;
+    color: #171717;
+    font-size: 18px;
+}
+
+.categories-card-heading p {
+    margin: 0;
+    color: #888;
+    font-size: 13px;
+}
+
+.categories-form-card form {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+}
+
+.categories-input-group {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.categories-input-group label {
+    color: #333;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.categories-input-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #dedede;
+    border-radius: 8px;
+    outline: none;
+    color: #222;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.categories-input-group input:focus {
+    border-color: #7656c9;
+}
+
+.categories-form-card .admin-primary-button {
+    min-height: 43px;
+    white-space: nowrap;
+}
+
+.categories-message {
+    margin: 16px 0 0;
+    font-size: 13px;
+}
+
+.categories-message.error {
+    color: #dc2626;
+}
+
+.categories-message.success {
+    color: #16834a;
+}
+
+.categories-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 180px;
+    color: #aaa;
+    text-align: center;
+}
+
+.categories-empty h3 {
+    margin: 0;
+    color: #333;
+    font-size: 16px;
+}
+
+.categories-empty p {
+    margin: 0;
+    color: #888;
+    font-size: 13px;
+}
+
+.categories-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.categories-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.categories-table th {
+    padding: 14px 16px;
+    background: #fafafa;
+    color: #777;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.categories-table td {
+    padding: 16px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #555;
+    font-size: 14px;
+}
+
+.categories-table td strong {
+    color: #222;
+}
+
+.category-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 7px;
+    background: #fff1f1;
+    color: #dc2626;
+    cursor: pointer;
+}
+
+.category-delete-button:hover {
+    background: #ffe0e0;
+}
+
+@media (max-width: 600px) {
+    .categories-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .categories-form-card form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .categories-form-card .admin-primary-button {
+        justify-content: center;
+    }
+
+    .categories-form-card,
+    .categories-list-card {
+        padding: 18px;
+    }
+}

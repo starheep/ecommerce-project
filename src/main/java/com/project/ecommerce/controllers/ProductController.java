@@ -24,16 +24,16 @@ public class ProductController {
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/admin/categories/{categoryId}/product")
     public ResponseEntity<ProductDTO> addProduct(@Valid @RequestBody ProductDTO productDTO ,
-    @PathVariable("categoryId") Long categoryID) {
+                                                 @PathVariable("categoryId") Long categoryID) {
         System.out.println("controller reached");
-       ProductDTO response = productService.addProduct(productDTO , categoryID);
+        ProductDTO response = productService.addProduct(productDTO , categoryID);
         return  new ResponseEntity<>(response, HttpStatus.CREATED);
     }
     @GetMapping("/public/products")
     public ResponseEntity<ProductResponse> getAllProducts(
             @RequestParam(defaultValue = APPCONSTANTS.PAGE_NUMBER , required = false) Integer pageNumber ,
             @RequestParam(defaultValue = APPCONSTANTS.PAGE_SIZE, required = false) Integer pageSize ,
-             @RequestParam(defaultValue = APPCONSTANTS.SORT_PRODUCTS_BY , required = false) String sortBy ,
+            @RequestParam(defaultValue = APPCONSTANTS.SORT_PRODUCTS_BY , required = false) String sortBy ,
             @RequestParam(defaultValue = APPCONSTANTS.DIR , required = false) String dir
 
     ){
@@ -42,7 +42,7 @@ public class ProductController {
     }
     @GetMapping("/public/{categoryID}/products")
     public ResponseEntity<ProductResponse> getProductByCategory(@PathVariable Long categoryID ,
-     @RequestParam(defaultValue = APPCONSTANTS.PAGE_NUMBER , required = false) Integer pageNumber ,
+                                                                @RequestParam(defaultValue = APPCONSTANTS.PAGE_NUMBER , required = false) Integer pageNumber ,
                                                                 @RequestParam(defaultValue = APPCONSTANTS.PAGE_SIZE, required = false) Integer pageSize ,
                                                                 @RequestParam(defaultValue = APPCONSTANTS.SORT_PRODUCTS_BY , required = false) String sortBy ,
                                                                 @RequestParam(defaultValue = APPCONSTANTS.DIR , required = false) String dir
@@ -58,10 +58,10 @@ public class ProductController {
                                                                @RequestParam(defaultValue = APPCONSTANTS.SORT_PRODUCTS_BY , required = false) String sortBy ,
                                                                @RequestParam(defaultValue = APPCONSTANTS.DIR , required = false) String dir){
         ProductResponse productResponse = productService.getProductsByKeyword(keyword , pageNumber , pageSize, sortBy, dir);
-                return new ResponseEntity<>(productResponse, HttpStatus.OK);
+        return new ResponseEntity<>(productResponse, HttpStatus.OK);
     }
     @PreAuthorize("hasRole('ADMIN')")
-    @PutMapping("/admin/products/{productID}")
+    @PatchMapping("/admin/products/{productID}")
     public ResponseEntity<ProductDTO> updateProduct(@PathVariable Long productID, @Valid @RequestBody ProductDTO product){
         ProductDTO productDTO = productService.updateProduct(productID , product);
         return  new ResponseEntity<>(productDTO, HttpStatus.OK);

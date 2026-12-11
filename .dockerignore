@@ -1,0 +1,14 @@
+﻿.git
+.gitignore
+.idea
+target
+frontend
+node_modules
+dist
+certs
+*.sql
+*.pem
+.env
+.env.*
+**/application-local.properties
+images
