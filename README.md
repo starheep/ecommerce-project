@@ -1,183 +1,209 @@
-# 🛒 E-Commerce Backend API
+# SHOPORA – Full-Stack E-Commerce Platform
 
-A production-inspired E-Commerce Backend built using **Spring Boot**, following industry-standard architecture and RESTful API design.
+SHOPORA is a full-stack e-commerce web application built using **Java, Spring Boot, React, TypeScript, and MySQL**. It provides a shopping experience with user authentication, product browsing, cart management, checkout, order processing, and administrative capabilities.
 
-The project provides secure authentication, product management, shopping cart, order processing, payment integration, and many more features. It is designed with scalability and clean architecture in mind.
+The project follows a layered backend architecture and integrates a modern React frontend with RESTful APIs.
 
----
+## Live Deployment
 
-## 🚀 Tech Stack
+| Component | Platform | URL |
+|---|---|---|
+| Frontend | Vercel | https://ecommerce-project-rcuv.vercel.app/ |
+| Backend API | Render | https://ecommerce-project-g4za.onrender.com |
+| Database | TiDB Cloud | MySQL-compatible cloud database |
+
+> Note: Deployment and end-to-end functionality are being verified. Some features may still be undergoing production testing.
+
+## Technology Stack
 
 ### Backend
 - Java 21
 - Spring Boot
-- Spring MVC
-- Spring Data JPA
 - Spring Security
-- JWT Authentication
+- Spring Data JPA
 - Hibernate
+- JWT Authentication
 - Maven
+- REST APIs
+
+### Frontend
+- React
+- TypeScript
+- Vite
+- Axios
+- HTML5
+- CSS3
 
 ### Database
 - MySQL
-- H2 Database (Development)
+- TiDB Cloud
 
-### Documentation
-- Swagger / OpenAPI
-
-### Tools
+### Deployment and Tools
+- Git and GitHub
+- Docker
+- Render
+- Vercel
 - IntelliJ IDEA
+- npm
+
+## Features
+
+### 1. User Authentication and Authorization
+- User registration and login.
+- JWT-based authentication.
+- Spring Security integration.
+- Role-based access control.
+- Protected endpoints for authenticated users.
+- CSRF protection and secure cookie configuration.
+
+### 2. Product Management
+- Browse available products.
+- View product details.
+- Product categorization.
+- Product image support.
+- Administrative product management APIs.
+
+### 3. Shopping Cart
+- Add products to the cart.
+- Update product quantities.
+- Remove products from the cart.
+- Retrieve cart contents.
+- Calculate cart totals.
+
+### 4. Address Management
+- Manage delivery addresses.
+- Associate addresses with user accounts.
+- Select delivery addresses during checkout.
+
+### 5. Checkout and Payments
+- Checkout workflow.
+- Cash on Delivery (COD).
+- Razorpay test/simulated payment flow.
+- Order creation and processing.
+
+### 6. Order Management
+- Place orders.
+- View order history.
+- Retrieve individual order details.
+- Track order status.
+- Inventory reduction during order placement.
+- Administrative order status management.
+
+## Project Architecture
+
+SHOPORA uses a layered architecture in the Spring Boot backend.
+
+```text
+SHOPORA
+│
+├── Backend (Spring Boot)
+│   │
+│   └── src/main/java/com/project/ecommerce/
+│       │
+│       ├── configuration/
+│       ├── controllers/
+│       ├── entities/
+│       ├── exceptions/
+│       ├── payload/
+│       ├── repositories/
+│       ├── security/
+│       └── service/
+│
+├── Frontend (React + TypeScript)
+│   │
+│   └── frontend/
+│       ├── src/
+│       │   ├── components/
+│       │   ├── services/
+│       │   ├── pages/
+│       │   └── ...
+│       └── package.json
+│
+├── Dockerfile
+├── pom.xml
+└── README.md
+```
+
+The backend follows the Controller–Service–Repository pattern:
+
+- **Controller Layer:** Handles HTTP requests and responses.
+- **Service Layer:** Contains application and business logic.
+- **Repository Layer:** Handles database operations using Spring Data JPA.
+- **Entity Layer:** Represents database entities.
+- **Security Layer:** Handles authentication and authorization.
+
+The React frontend communicates with the backend through REST APIs using Axios.
+
+## Getting Started
+
+### Prerequisites
+
+Install the following before running the project:
+
+- JDK 21
+- Maven
+- Node.js and npm
+- MySQL database
 - Git
-- GitHub
-- Postman
 
----
+### 1. Clone the Repository
 
-# ✨ Features
+```bash
+git clone https://github.com/starheep/ecommerce-project.git
+cd ecommerce-project
+```
 
-## Authentication
-- User Registration
-- User Login
-- JWT Authentication
-- Role-Based Authorization (Admin/User)
-- Password Encryption using BCrypt
+### 2. Configure Backend Environment Variables
 
----
+Configure the following environment variables for your local database and application:
 
-## Category Management
+| Variable | Description |
+|---|---|
+| `SPRING_PROFILES_ACTIVE` | Application profile |
+| `DB_URL` | MySQL JDBC connection URL |
+| `DB_USERNAME` | Database username |
+| `DB_PASSWORD` | Database password |
+| `DB_DDL_AUTO` | Hibernate schema validation setting |
+| `JWT_SECRET` | JWT signing secret |
+| `JWT_COOKIE_SECURE` | Secure cookie setting |
+| `JWT_COOKIE_SAME_SITE` | SameSite cookie configuration |
+| `CORS_ALLOWED_ORIGINS` | Allowed frontend origins |
 
-- Create Category
-- Update Category
-- Delete Category
-- View All Categories
+**Important:** Never commit database credentials, JWT secrets, or other sensitive configuration values to GitHub.
 
-(Admin Only)
+### 3. Run the Backend
 
----
+From the project root:
 
-## Product Management
+```bash
+mvn clean install
+mvn spring-boot:run
+```
 
-- Add Product
-- Update Product
-- Delete Product
-- Search Products
-- Filter Products
-- Pagination
-- Sorting
+The backend will start at:
 
-(Admin Only)
+```text
+http://localhost:8080
+```
 
----
+### 4. Configure the Frontend
 
-## Shopping Cart
+Navigate to the frontend directory:
 
-- Add Product to Cart
-- Remove Product from Cart
-- Update Quantity
-- View Cart
-- Calculate Total Price
+```bash
+cd frontend
+```
 
----
+Create a `.env` file:
 
-## Order Management
+```env
+VITE_API_BASE_URL=http://localhost:8080/api
+```
 
-- Place Order
-- Order History
-- Order Status
-- Cancel Order
+Install dependencies:
 
----
+```bash
+npm install
+```
 
-## Address Management
-
-- Add Address
-- Update Address
-- Delete Address
-
----
-
-## User Management
-
-- View Profile
-- Update Profile
-- Manage Addresses
-
----
-
-## API Features
-
-- RESTful APIs
-- Validation
-- Global Exception Handling
-- DTO Pattern
-- Layered Architecture
-- Clean Code Principles
-
----
-
-# 🔒 Security
-
-- Spring Security
-- JWT Authentication
-- BCrypt Password Encoding
-- Role Based Access Control
-
----
-
-# 📌 Future Enhancements
-
-- ✅ Payment Gateway Integration
-- ✅ Email Notifications
-- ✅ Image Upload (Cloudinary/AWS S3)
-- ✅ Wishlist
-- ✅ Product Reviews
-- ✅ Spring AI Integration
-- ✅ Recommendation System
-- ✅ Redis Caching
-- ✅ Docker
-- ✅ CI/CD Pipeline
-- ✅ Microservices Architecture
-- ✅ Kafka Event Streaming
-- ✅ Elasticsearch
-- ✅ AWS Deployment
-
----
-
-# 📈 Learning Outcomes
-
-Through this project, I gained hands-on experience with:
-
-- Spring Boot
-- REST API Development
-- Spring Security
-- JWT Authentication
-- Hibernate & JPA
-- Database Design
-- Exception Handling
-- DTO Mapping
-- Validation
-- API Documentation
-- Git & GitHub
-- Clean Architecture
-
----
-
-# 🤝 Contributing
-
-Contributions are welcome.
-
-Feel free to fork the repository and submit a pull request.
-
----
-
-# 📜 License
-
-This project is intended for educational and portfolio purposes.
-
----
-
-# 👨‍💻 Author
-
-**Akshat Garg**
-
-If you found this project helpful, consider giving it a ⭐ on GitHub.
+### 5. Run
